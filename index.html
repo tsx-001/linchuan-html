@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>林川 · 网页制作 &amp; 前端接单</title>
+<meta name="description" content="前端工程师接网站与落地页的单。一个人从版式到上线，不转包。附自助报价估算与版式示例。">
+<script>document.documentElement.className += ' js';</script>
+<!--
+  ============================================================
+  「接单主页」模板，换成你的信息就能用。
+  必改项（搜索同名文案即可定位）：
+  1. 标题与首屏姓名「林川」
+  2. 首屏底部一行的：起价 / 工期 / 发票 / 售后
+  3. 三栏服务里的价格与包含项
+  4. 作品区四个版式示例（有真实截图可直接换成 <img>）
+  5. 报价估算器脚本里的 PER_PAGE 与 FEATURE 价格表
+  6. 联系区的邮箱、微信、平台链接
+  提醒：作品区现在放的是 CSS 画的版式示意，上线前请替换成真实案例。
+  ============================================================
+-->
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Serif+SC:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#services">跳到正文</a>
+
+<!-- ===== 顶栏 ===== -->
+<header id="header">
+  <div class="bar">
+    <a class="brand" href="#top">
+      <span>林川</span>
+      <span class="role">网页制作 / 前端</span>
+    </a>
+    <span class="status"><i aria-hidden="true"></i>12 月可接</span>
+    <nav class="nav" id="nav" aria-label="页面导航">
+      <a href="#services">服务</a>
+      <a href="#works">作品</a>
+      <a href="#process">流程</a>
+      <a href="#faq">问答</a>
+      <a href="#contact" class="hire">接单</a>
+    </nav>
+  </div>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+</header>
+
+<main id="top">
+
+  <!-- ===== 首屏 ===== -->
+  <div class="wrap">
+    <section class="hero">
+      <div class="left">
+        <div class="eyebrow"><span class="dot" aria-hidden="true"></span>独立前端 · 网站与落地页</div>
+        <h1>
+          <span class="ln"><span>页面我来做，</span></span>
+          <span class="ln"><span>你只管说清楚<em class="hl">要卖给谁</em>。</span></span>
+        </h1>
+        <p class="sub">我是林川，前端工程师，接网站与落地页的单。<em>一个人从版式做到上线，不转包给设计师，也不外包给工作室。</em>先把报价算清楚，再谈页面长什么样。</p>
+        <div class="hero-links">
+          <a href="#services">服务与报价 <b aria-hidden="true">→</b></a>
+          <a href="#works">版式示例 <b aria-hidden="true">→</b></a>
+          <a href="#contact">直接问价 <b aria-hidden="true">→</b></a>
+        </div>
+      </div>
+
+      <!-- 报价估算器 -->
+      <aside class="calc" aria-label="报价估算器">
+        <div class="calc-top">
+          <span class="t">先自己算个价</span>
+          <span>REF. QUOTE</span>
+        </div>
+
+        <div class="field">
+          <span class="lab">页面数量</span>
+          <div class="segs" id="segPages">
+            <button type="button" data-pages="1" aria-pressed="false">1</button>
+            <button type="button" data-pages="3" aria-pressed="false">3</button>
+            <button type="button" data-pages="5" aria-pressed="true">5</button>
+            <button type="button" data-pages="8" aria-pressed="false">8</button>
+            <button type="button" data-pages="12" aria-pressed="false">12</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="lab">需要哪些功能</span>
+          <div class="checks" id="checks">
+            <label class="check"><input type="checkbox" value="form"><span>表单 / 留资</span></label>
+            <label class="check"><input type="checkbox" value="seo"><span>SEO 与统计</span></label>
+            <label class="check"><input type="checkbox" value="cms"><span>后台可改内容</span></label>
+            <label class="check"><input type="checkbox" value="lang"><span>中英双语</span></label>
+            <label class="check"><input type="checkbox" value="pay"><span>预约 / 支付</span></label>
+            <label class="check"><input type="checkbox" value="motion"><span>动效 / 3D</span></label>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="lab">交付节奏</span>
+          <div class="segs" id="segRush">
+            <button type="button" data-rush="0" aria-pressed="true">正常</button>
+            <button type="button" data-rush="1" aria-pressed="false">加急 +30%</button>
+          </div>
+        </div>
+
+        <div class="calc-out">
+          <div>
+            <span class="num" id="priceWrap"><span id="priceText">¥1,710 – ¥2,250</span></span>
+            <small style="display:block;font-family:var(--sans);font-size:11.5px;color:var(--ink-3);letter-spacing:.04em;margin-top:5px;">含设计、开发、上线</small>
+          </div>
+          <div class="side">工期 <b id="daysText">约 7 个工作日</b><br>计价 单页 ¥600 / 每页 ¥380</div>
+        </div>
+        <p class="calc-note">按常见配置估的参考区间，正式报价以需求清单为准。真正决定价格的是要改几轮。</p>
+      </aside>
+
+      <div class="specstrip rv">
+        <div><span>起价</span>¥600</div>
+        <div><span>工期</span>3–15 个工作日</div>
+        <div><span>发票</span>可开普票</div>
+        <div><span>售后</span>上线后 7 天免费修 bug</div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ===== 服务 ===== -->
+  <div class="wrap">
+    <section class="sec" id="services">
+      <div class="sec-head">
+        <span class="sec-no" aria-hidden="true">01</span>
+        <h2>接三种单</h2>
+        <span class="note">按页面数和功能点算，不按小时算</span>
+        <span class="thin" aria-hidden="true"></span>
+      </div>
+      <div class="tri">
+        <div class="rv">
+          <h3>单页展示</h3>
+          <span class="for">适合：活动、新品、个人主页</span>
+          <div class="price">¥600 – 1,200<span>一屏长页</span></div>
+          <ul>
+            <li>一屏到底的竖长页，手机端适配</li>
+            <li>我写文案框架，你确认事实</li>
+            <li>含 2 轮修改</li>
+            <li>3 个工作日交</li>
+          </ul>
+        </div>
+        <div class="rv">
+          <h3>企业官网</h3>
+          <span class="for">适合：门店、工作室、公司</span>
+          <div class="price">¥1,900 – 3,800<span>5 页；每增一页 +¥380</span></div>
+          <ul>
+            <li>首页 / 关于 / 服务 / 案例 / 联系</li>
+            <li>含留资表单与基础 SEO</li>
+            <li>含 2 轮修改，超出按 ¥200 一轮</li>
+            <li>7–10 个工作日交</li>
+          </ul>
+        </div>
+        <div class="rv">
+          <h3>定制功能站</h3>
+          <span class="for">适合：需要预约、支付、后台</span>
+          <div class="price">¥4,000 起<span>按需求清单，按功能拆工期</span></div>
+          <ul>
+            <li>预约、支付、多语言、CMS 任选</li>
+            <li>先出需求清单再报价，不做口头承诺</li>
+            <li>分阶段验收，每阶段都能看到东西</li>
+            <li>通常 2 周以上</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ===== 作品 ===== -->
+  <div class="wrap">
+    <section class="sec" id="works">
+      <div class="sec-head">
+        <span class="sec-no" aria-hidden="true">02</span>
+        <h2>做过的版式</h2>
+        <span class="note">版式示意，上线前替换成真实案例截图</span>
+        <span class="thin" aria-hidden="true"></span>
+      </div>
+      <div class="works">
+
+        <div class="work rv">
+          <div class="shot p1">
+            <div class="browser m-kraft">
+              <div class="chrome"><i></i><i></i><i></i><u></u></div>
+              <div class="canvas">
+                <div class="blk a"></div>
+                <div class="colf b-col">
+                  <div class="blk k" style="height:9px;width:58%"></div>
+                  <div class="blk" style="height:6px;width:100%"></div>
+                  <div class="blk" style="height:6px;width:82%"></div>
+                  <div class="blk b" style="height:17px;width:44%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <h3>街区咖啡店 · 到店页 <span class="tag">商家站</span></h3>
+          <p>一屏就够用：招牌、环境、菜单、地址。营业时间和地图放最上面，少几十个打电话问“几点关门”的人。</p>
+          <div class="meta">响应式 / 地图嵌入 / 菜单折叠</div>
+        </div>
+
+        <div class="work rv">
+          <div class="shot p2">
+            <div class="browser m-enterprise">
+              <div class="chrome"><i></i><i></i><i></i><u></u></div>
+              <div class="canvas">
+                <div class="navrow">
+                  <div class="blk"></div><div class="blk"></div><div class="blk"></div>
+                  <div class="blk b" style="margin-left:auto;width:32px"></div>
+                </div>
+                <div class="blk k" style="height:33%;width:100%"></div>
+                <div class="rowf">
+                  <div class="colf" style="flex:1"><div class="blk" style="height:8px"></div><div class="blk" style="height:6px;width:72%"></div></div>
+                  <div class="colf" style="flex:1"><div class="blk" style="height:8px"></div><div class="blk" style="height:6px;width:72%"></div></div>
+                  <div class="colf" style="flex:1"><div class="blk" style="height:8px"></div><div class="blk" style="height:6px;width:72%"></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <h3>某科技服务 · 官网 <span class="tag">企业站</span></h3>
+          <p>五页结构。首页只讲“我们解决什么问题”，服务页按客户行业分块，留资表单压到三个字段。</p>
+          <div class="meta">表单留资 / 基础 SEO / 多端适配</div>
+        </div>
+
+        <div class="work rv">
+          <div class="shot p3">
+            <div class="browser m-event">
+              <div class="chrome"><i></i><i></i><i></i><u></u></div>
+              <div class="canvas">
+                <div class="big"></div>
+                <div class="blk ln"></div>
+                <div class="blk ln s"></div>
+                <div class="blk k" style="height:14px;width:30%;margin-top:6px"></div>
+              </div>
+            </div>
+          </div>
+          <h3>秋季新品 · 活动落地页 <span class="tag">活动页</span></h3>
+          <p>强视觉单屏：倒计时、主视觉、一张价格表。所有路径都指向同一个“立即预约”。</p>
+          <div class="meta">CSS 动效 / 倒计时 / 报名表单</div>
+        </div>
+
+        <div class="work rv">
+          <div class="shot p4">
+            <div class="browser m-gallery">
+              <div class="chrome"><i></i><i></i><i></i><u></u></div>
+              <div class="canvas">
+                <div class="rowf" style="flex:1">
+                  <div class="blk" style="flex:1.3"></div>
+                  <div class="blk b" style="flex:1"></div>
+                </div>
+                <div class="rowf" style="flex:1">
+                  <div class="blk b" style="flex:.9"></div>
+                  <div class="blk" style="flex:1.4"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <h3>摄影工作室 · 作品集 <span class="tag">图集站</span></h3>
+          <p>瀑布流排列，按视口懒加载，点开是大图浮层。手机端一张一张滑，不卡。</p>
+          <div class="meta">懒加载 / 灯箱 / 图片压缩</div>
+        </div>
+
+      </div>
+    </section>
+  </div>
+
+  <!-- ===== 流程 ===== -->
+  <div class="wrap">
+    <section class="sec" id="process">
+      <div class="sec-head">
+        <span class="sec-no" aria-hidden="true">03</span>
+        <h2>四步交付</h2>
+        <span class="note">每一步都留一个能确认的东西</span>
+        <span class="thin" aria-hidden="true"></span>
+      </div>
+      <div class="steps">
+        <div class="step rv">
+          <span class="no">01</span>
+          <h3>清单</h3>
+          <p>你给参考站、页面清单、上线时间。缺的东西我列出来问你，不猜。</p>
+          <span class="due">1 天</span>
+        </div>
+        <div class="step rv">
+          <span class="no">02</span>
+          <h3>报价与定金</h3>
+          <p>写清页面、功能、修改轮次和工期。定金 50% 到账才排期。</p>
+          <span class="due">当天</span>
+        </div>
+        <div class="step rv">
+          <span class="no">03</span>
+          <h3>版式确认</h3>
+          <p>先给静态预览链接，确认视觉再开发交互。避免做完才说不喜欢。</p>
+          <span class="due">2–4 天</span>
+        </div>
+        <div class="step rv">
+          <span class="no">04</span>
+          <h3>开发上线</h3>
+          <p>域名解析、备案或托管我来配。尾款到账切正式域名，交源码。</p>
+          <span class="due">5–10 天</span>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ===== 问答 ===== -->
+  <div class="wrap">
+    <section class="sec" id="faq">
+      <div class="sec-head">
+        <span class="sec-no" aria-hidden="true">04</span>
+        <h2>常被问到的</h2>
+        <span class="note">先说清楚，省得后面争</span>
+        <span class="thin" aria-hidden="true"></span>
+      </div>
+      <div class="faq" id="faqList">
+        <details open>
+          <summary><span>能改几次？改超了怎么办？</span><span class="sign">−</span></summary>
+          <div class="ans"><div><p>标准包含 2 轮修改。一轮指你把所有意见一次性给完，不是一条一条来。超出按 ¥200 一轮；改结构、换方向算新需求，重新报价。</p></div></div>
+        </details>
+        <details>
+          <summary><span>域名和服务器写谁的名字？</span><span class="sign">+</span></summary>
+          <div class="ans"><div><p>写你的。我不拿自己的身份证替你注册域名——将来迁移会很麻烦。服务器账号也一并交给你，我只保留部署权限到验收结束。</p></div></div>
+        </details>
+        <details>
+          <summary><span>能开发票吗？怎么付？</span><span class="sign">+</span></summary>
+          <div class="ans"><div><p>可以开普票。付款走对公或平台担保：定金 50% 开始，尾款上线前付清。不接受全部做完再谈钱。</p></div></div>
+        </details>
+        <details>
+          <summary><span>上线以后出问题管吗？</span><span class="sign">+</span></summary>
+          <div class="ans"><div><p>上线后 7 天内免费修 bug（指做错的地方，不含新增需求）。之后按 ¥300–800/年做维护，含备份、证书续期和小改。</p></div></div>
+        </details>
+        <details>
+          <summary><span>内容、图片谁准备？</span><span class="sign">+</span></summary>
+          <div class="ans"><div><p>文案我先出框架，你确认事实；图片你提供，或者我用正版图库配。拍摄、Logo 设计、长文案撰写不含在内，需要的话单独报。</p></div></div>
+        </details>
+      </div>
+      <p class="faq-foot rv">还有别的顾虑？<a href="#contact">直接写信问 →</a></p>
+    </section>
+  </div>
+
+  <!-- ===== 联系 ===== -->
+  <section class="contact" id="contact">
+    <div class="contact-inner">
+      <div class="kicker rv">现在可接 · 12 月排期</div>
+      <h2 class="rv">要做一个站，或者只是想先问问价。</h2>
+      <p class="rv">写信给我，说清用途、参考站、页面数量、想什么时候上线。一般当天回，48 小时内给到带工期和价格的清单。</p>
+
+      <div class="mail-block rv">
+        <a class="mail" href="mailto:hi@linchuan.dev" id="mailLink">hi@linchuan.dev</a>
+        <button class="copy" id="copyBtn" type="button" data-state="idle">复制邮箱</button>
+      </div>
+
+      <div class="todo">
+        <div class="rv"><span class="n">01</span><span class="t">参考站</span><p>两三个你觉得好看的站，比一堆形容词管用。</p></div>
+        <div class="rv"><span class="n">02</span><span class="t">页面清单</span><p>要做哪几页，每页想让人做什么。</p></div>
+        <div class="rv"><span class="n">03</span><span class="t">上线时间</span><p>有硬期限就早说，加急要加钱。</p></div>
+      </div>
+
+      <div class="links rv">
+        <a href="#contact">微信：linchuan_dev</a>
+        <a href="#contact">GitHub</a>
+        <a href="#contact">小红书</a>
+        <a href="#contact">简历 PDF</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="foot">
+    <span>© 2026 林川 · 网页制作</span>
+    <span>纯 HTML / CSS / 原生 JS · 无构建工具 · 无追踪脚本</span>
+    <a class="up" href="#top">回到顶部 ↑</a>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
